@@ -1,7 +1,8 @@
-/* Colors and fonts matched by eye from the mockup. */
-:root { --bg: #f9f9f7; --text: #1a1c1b; --muted: #424844; --brand: #11241e;
+/* Tokens from researchlens_design_system.md */
+:root { --bg: #f9faf7; --text: #191c1b; --muted: #424845; --brand: #10251d;
         --line: #c2c8c3; --soft: #f3f4f1; --serif: "Crimson Pro", Georgia, serif; }
 * { box-sizing: border-box; }
+#root { min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 Lato, system-ui, sans-serif; }
 .page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 51px 16px 48px; }
 header { display: flex; align-items: center; gap: 8px; font: 600 21px/30px var(--serif); color: var(--brand); }
@@ -26,7 +27,7 @@ form { display: grid; gap: 16px; text-align: left; }
 button.text { border: 0; padding: 0; background: none; font-weight: 700; color: var(--brand); }
 .primary { width: 100%; height: 36px; margin-top: 4px; background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
 .primary:disabled { opacity: .6; }
-.message { color: #9f241d; }
+.message { color: #ba1a1a; }
 .divider { display: flex; align-items: center; gap: 16px; margin: 28px 0; font-size: 12px; color: var(--muted); }
 .divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .providers { display: flex; flex-wrap: wrap; gap: 8px; }

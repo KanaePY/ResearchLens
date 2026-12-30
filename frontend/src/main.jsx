@@ -3,7 +3,9 @@ import { createRoot } from "react-dom/client";
 import "@fontsource/crimson-pro/600.css";
 import "@fontsource/lato/400.css";
 import "@fontsource/lato/700.css";
+import "@fontsource/source-code-pro/400.css";
 import "./styles.css";
+import Dashboard from "./Dashboard.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -135,13 +137,7 @@ function App() {
 
   if (!token) return <AuthForm onToken={setToken} />;
   if (!user) return <p>Loading…</p>;
-  return (
-    <div className="page"><div className="card">
-      <h1>Welcome, {user.name}</h1>
-      <p>Your dashboard goes here.</p>
-      <button className="primary" onClick={logout}>Log out</button>
-    </div></div>
-  );
+  return <Dashboard user={user} onLogout={logout} />;
 }
 
 createRoot(document.getElementById("root")).render(<App />);
