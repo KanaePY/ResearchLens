@@ -89,17 +89,22 @@ function AuthForm({ onToken }) {
     <div className="page">
       <header><Icon name="book" />ResearchLens</header>
       <main className="card">
-        <h1>{isNew ? "Start your archive" : "Welcome back to your archive"}</h1>
+        <h1 key={isNew ? "new" : "back"}>{isNew ? "Start your archive" : "Welcome back to your archive"}</h1>
         <p>Upload PDF manuscripts, extract structured summaries, and compare findings across literature.</p>
-        <div className="tabs">{tab(false, "Sign in")}{tab(true, "Create account")}</div>
+        <div className={isNew ? "tabs second" : "tabs"}>{tab(false, "Sign in")}{tab(true, "Create account")}</div>
         <form onSubmit={submit}>
-          {isNew && <Field id="name" label="Full name" icon="user" maxLength={100} autoComplete="name" />}
+          <div className={isNew ? "reveal open" : "reveal"}>
+            <div>
+              <Field id="name" label="Full name" icon="user" placeholder="Eleanor Vance"
+                     maxLength={100} autoComplete="name" disabled={!isNew} />
+            </div>
+          </div>
           <Field id="email" label="Academic email" icon="mail" type="email"
                  placeholder="e.vance@oxford.ac.uk" autoComplete="email" />
           <Field id="password" label="Password" icon="lock" type={show ? "text" : "password"}
                  placeholder="Enter your password" minLength={isNew ? 8 : undefined}
                  autoComplete={isNew ? "new-password" : "current-password"}
-                 extra={!isNew && <button type="button" className="text" onClick={() => soon("Password reset")}>Forgot password?</button>}>
+                 extra={<button type="button" className={isNew ? "text forgot hidden" : "text forgot"} onClick={() => soon("Password reset")}>Forgot password?</button>}>
             <button type="button" className="text" aria-label="Show password" aria-pressed={show}
                     onClick={() => setShow(!show)}><Icon name="eye" /></button>
           </Field>
