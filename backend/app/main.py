@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import CORS_ORIGINS
 from app.db import Base, engine
 from app.models import *  # noqa: F401,F403 — ensure all tables are registered
-from app.routers import admin, auth, collections, dashboard, search, users
+from app.routers import admin, auth, collections, dashboard, papers, search, users
 
 
 def create_app() -> FastAPI:
@@ -30,6 +30,7 @@ def create_app() -> FastAPI:
     app.include_router(users.router)
     app.include_router(admin.router)
     app.include_router(collections.router)
+    app.include_router(papers.router)
     app.include_router(search.router)
     app.include_router(dashboard.router)
 
