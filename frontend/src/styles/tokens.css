@@ -1,0 +1,53 @@
+/* ResearchLens Design System Tokens (matched to Figma mockups) */
+:root {
+  --bg: #f9faf7;
+  --surface: #ffffff;
+  --soft: #f3f4f1;
+  --text: #191c1b;
+  --muted: #424845;
+  --brand: #10251d;
+  --brand-hover: #1a3b2e;
+  --accent: #924a31;
+  --line: #c2c8c3;
+  --ok-bg: #d5f0e2;
+  --ok-text: #0b3b24;
+  --warn-bg: #fbe8c7;
+  --warn-text: #4d3004;
+  --err-bg: #fde8e8;
+  --err-text: #9f1212;
+  --serif: "Crimson Pro", Georgia, serif;
+  --sans: "Lato", system-ui, -apple-system, sans-serif;
+  --mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--sans);
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
